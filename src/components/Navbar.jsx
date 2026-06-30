@@ -59,6 +59,7 @@ const Navbar = () => {
           {/* Desktop Menu */}
           <div className="hidden md:flex gap-6 text-sm font-medium">
             <p onClick={() => navigate("/")} className="cursor-pointer hover:text-cyan-400">Home</p>
+            <p onClick={() => navigate("/hotels")} className="cursor-pointer hover:text-cyan-400">Hotels</p>
             <p onClick={() => navigate("/mytrips")} className="cursor-pointer hover:text-cyan-400">My Trips</p>
             <p onClick={() => navigate("/wishlist")} className="cursor-pointer hover:text-cyan-400">Wishlist</p>
           </div>
@@ -113,6 +114,13 @@ const Navbar = () => {
                     <p className="text-xs text-gray-500 mb-2">{user.email}</p>
 
                     <button
+                      onClick={() => navigate("/hotels")}
+                      className="block w-full text-left hover:text-blue-500 mb-2"
+                    >
+                      Hotels
+                    </button>
+
+                    <button
                       onClick={() => navigate("/mytrips")}
                       className="block w-full text-left hover:text-blue-500 mb-2"
                     >
@@ -151,6 +159,7 @@ const Navbar = () => {
       {menuOpen && (
         <div className="md:hidden bg-[#1e293b] text-white p-4 space-y-3 animate-fadeIn">
           <p onClick={() => navigate("/")}>Home</p>
+          <p onClick={() => navigate("/hotels")}>Hotels</p>
           <p onClick={() => navigate("/mytrips")}>My Trips</p>
           <p onClick={() => navigate("/wishlist")}>Wishlist</p>
         </div>

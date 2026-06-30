@@ -13,6 +13,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Wishlist from "./pages/Wishlist";
 import MyTrips from "./pages/Mytrips";
 import Login from "./pages/Login";
+import Hotels from "./pages/Hotels";
+import AiHelper from "./components/AiHelper";
 
 // ✅ OUTSIDE App
 const AnimatedBackground = () => {
@@ -94,10 +96,12 @@ function AppContent() {
               />
               <Route path="/wishlist" element={<Wishlist />} />
               <Route path="/mytrips" element={<MyTrips />} />
+              <Route path="/hotels" element={<Hotels />} />
             </Routes>
           </AnimatePresence>
         </div>
       )}
+      <AiHelper />
     </>
   );
 }
