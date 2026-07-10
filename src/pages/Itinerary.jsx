@@ -31,10 +31,11 @@ const API_KEY = import.meta.env.VITE_UNSPLASH_KEY;
     fetchImages(data.destination || "travel");
   }, [navigate]);
 useEffect(() => {
-  if (images.length === 0) return;
+  const sliderLimit = Math.min(images.length, 5);
+  if (sliderLimit === 0) return;
 
   const interval = setInterval(() => {
-    setActiveImage((prev) => (prev + 1) % images.length);
+    setActiveImage((prev) => (prev + 1) % sliderLimit);
   }, 4000);
 
   return () => clearInterval(interval);
@@ -235,7 +236,7 @@ const handleAddToTrips = async () => {
 
   {/* Background Image */}
   <img
-    src={images[activeImage]}
+    src={images.slice(0, 5)[activeImage]}
     alt="destination"
     className="absolute inset-0 w-full h-full object-cover"
   />
@@ -343,8 +344,8 @@ const handleAddToTrips = async () => {
     </div>
 
     {/* Slider Dots */}
-    <div className="flex gap-3 mt-6 ml-3">
-      {images.map((_, i) => (
+    <div className="flex gap-3 mt-6 ml-3 flex-wrap">
+      {images.slice(0, 5).map((_, i) => (
         <button
           key={i}
           onClick={() => setActiveImage(i)}

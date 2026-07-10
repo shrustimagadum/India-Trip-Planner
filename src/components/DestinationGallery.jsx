@@ -34,24 +34,24 @@ const DestinationGallery = ({ city, images = [] }) => {
       </div>
 
       {/* Gallery */}
-      <div className="columns-1 md:columns-2 lg:columns-3 gap-5">
-        {images.slice(0, 5).map((img, index) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {images.slice(0, 6).map((img, index) => (
           <motion.div
             key={index}
             whileHover={{ scale: 1.03 }}
             className="
               relative
-              mb-5
               overflow-hidden
               rounded-[30px]
               border border-white/10
-              break-inside-avoid
+              aspect-video
+              shadow-lg
             "
           >
             <img
               src={img}
               alt=""
-              className="w-full object-cover"
+              className="w-full h-full object-cover"
             />
           </motion.div>
         ))}
@@ -60,27 +60,32 @@ const DestinationGallery = ({ city, images = [] }) => {
       {/* Modal */}
       {showAll && (
         <div className="fixed inset-0 bg-black/95 z-[9999] p-10 overflow-y-auto">
-          <div className="flex justify-between mb-8">
+          <div className="flex justify-between items-center mb-8">
             <h2 className="text-4xl text-white font-bold">
               Explore {city}
             </h2>
 
             <button
               onClick={() => setShowAll(false)}
-              className="text-white text-2xl"
+              className="text-white text-2xl hover:text-cyan-400 transition"
             >
               ✕
             </button>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {images.map((img, index) => (
-              <img
+              <motion.div
                 key={index}
-                src={img}
-                alt=""
-                className="rounded-3xl w-full"
-              />
+                whileHover={{ scale: 1.02 }}
+                className="relative overflow-hidden rounded-[24px] border border-white/10 aspect-video shadow-md"
+              >
+                <img
+                  src={img}
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
             ))}
           </div>
         </div>
