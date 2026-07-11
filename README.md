@@ -1,4 +1,4 @@
-# 🇮🇳 India Trip Planner
+# 🇮🇳 AI Powered India Trip Planner
 
 An AI-powered, interactive web application that helps you generate, explore, and organize personalized travel itineraries for destinations across India. Built with **React**, **Vite**, **Tailwind CSS**, and **Firebase**, it delivers a premium, highly responsive user experience.
 
