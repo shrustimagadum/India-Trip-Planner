@@ -31,19 +31,19 @@ const Login = () => {
     setRotateY(0);
   };
 
-  // useEffect(() => {
-  //   const unsubscribe = onAuthStateChanged(auth, (user) => {
-  //     if (user) {
-  //       const storedTrip = sessionStorage.getItem("tripData");
-  //       if (storedTrip) {
-  //         navigate("/itinerary");
-  //       } else {
-  //         navigate("/");
-  //       }
-  //     }
-  //   });
-  //   return () => unsubscribe();
-  // }, [navigate]);
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const storedTrip = sessionStorage.getItem("tripData");
+        if (storedTrip) {
+          navigate("/itinerary");
+        } else {
+          navigate("/");
+        }
+      }
+    });
+    return () => unsubscribe();
+  }, [navigate]);
 
   const handleGoogleLogin = async () => {
     setLoading(true);

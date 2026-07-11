@@ -66,7 +66,14 @@ function AppContent() {
         <div className="pt-24 page">
           <AnimatePresence mode="wait">
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route
+                path="/"
+                element={
+                  <ProtectedRoute>
+                    <Home />
+                  </ProtectedRoute>
+                }
+              />
 
               <Route
                 path="/itinerary"
@@ -94,9 +101,33 @@ function AppContent() {
                   </ProtectedRoute>
                 }
               />
-              <Route path="/wishlist" element={<Wishlist />} />
-              <Route path="/mytrips" element={<MyTrips />} />
-              <Route path="/hotels" element={<Hotels />} />
+
+              <Route
+                path="/wishlist"
+                element={
+                  <ProtectedRoute>
+                    <Wishlist />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/mytrips"
+                element={
+                  <ProtectedRoute>
+                    <MyTrips />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/hotels"
+                element={
+                  <ProtectedRoute>
+                    <Hotels />
+                  </ProtectedRoute>
+                }
+              />
             </Routes>
           </AnimatePresence>
         </div>
