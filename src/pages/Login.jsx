@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { signInWithPopup, onAuthStateChanged } from "firebase/auth";
+import { signInWithPopup, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
 import { auth, provider } from "../firebase";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -12,6 +12,7 @@ const Login = () => {
   const [mockEmail, setMockEmail] = useState("");
   const [mockPassword, setMockPassword] = useState("");
   const [mockSuccess, setMockSuccess] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(false);
 
   // 3D Tilt Hook Logic for Login Card
   const [rotateX, setRotateX] = useState(0);
@@ -57,18 +58,38 @@ const Login = () => {
     }
   };
 
-  const handleMockSubmit = (e) => {
+  const handleAuthSubmit = async (e) => {
     e.preventDefault();
     if (!mockEmail || !mockPassword) {
       setError("Please fill in email and password credentials.");
       return;
     }
+    setLoading(true);
     setError(null);
-    setMockSuccess(true);
-    setTimeout(() => {
-      setMockSuccess(false);
-      setError("Notice: Email login is for visual demonstration. Please proceed with 'Continue with Google' to sign in!");
-    }, 2500);
+    try {
+      if (isSignUp) {
+        await createUserWithEmailAndPassword(auth, mockEmail, mockPassword);
+      } else {
+        await signInWithEmailAndPassword(auth, mockEmail, mockPassword);
+      }
+    } catch (err) {
+      console.error("Auth Error:", err);
+      if (err.code === "auth/user-not-found") {
+        setError("Account not found. Click 'Sign Up' below to create one!");
+      } else if (err.code === "auth/wrong-password") {
+        setError("Incorrect password. Please try again.");
+      } else if (err.code === "auth/email-already-in-use") {
+        setError("Email is already registered. Please login instead.");
+      } else if (err.code === "auth/weak-password") {
+        setError("Password should be at least 6 characters.");
+      } else if (err.code === "auth/invalid-credential") {
+        setError("Invalid credentials. Please verify your email and password.");
+      } else {
+        setError(err.message || "Authentication failed. Please try again.");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -151,9 +172,9 @@ const Login = () => {
         >
           {/* Card Front Heading */}
           <div className="mb-8 text-center" style={{ transform: "translateZ(50px)" }}>
-            <span className="inline-block text-4xl mb-4 animate-bounce">🔑</span>
-            <h2 className="text-3xl font-extrabold tracking-wide text-white">Traveler Login</h2>
-            <p className="text-gray-400 text-sm mt-2">Unlock personalized travel planners & dashboards</p>
+            <span className="inline-block text-4xl mb-4 animate-bounce">{isSignUp ? '✨' : '🔑'}</span>
+            <h2 className="text-3xl font-extrabold tracking-wide text-white">{isSignUp ? 'Create Account' : 'Traveler Login'}</h2>
+            <p className="text-gray-400 text-sm mt-2">{isSignUp ? 'Sign up to start planning your dream trips' : 'Unlock personalized travel planners & dashboards'}</p>
           </div>
 
           {error && (
@@ -166,19 +187,10 @@ const Login = () => {
             </motion.div>
           )}
 
-          {mockSuccess && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="mb-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2"
-            >
-              <span className="animate-spin h-4 w-4 border-2 border-emerald-400 border-t-transparent rounded-full" />
-              Simulating Secure Authentication...
-            </motion.div>
-          )}
 
-          {/* MOCK EMAIL FORM FOR APP REALISM */}
-          <form onSubmit={handleMockSubmit} className="space-y-6" style={{ transform: "translateZ(30px)" }}>
+
+          {/* EMAIL & PASSWORD AUTH FORM */}
+          <form onSubmit={handleAuthSubmit} className="space-y-6" style={{ transform: "translateZ(30px)" }}>
             
             {/* EMAIL ADRESS */}
             <div className="space-y-2">
@@ -232,13 +244,26 @@ const Login = () => {
               <span>V1.4 Production</span>
             </div>
 
-            {/* MOCK LOGIN BUTTON */}
+            {/* LOGIN / SIGNUP BUTTON */}
             <button
               type="submit"
-              className="w-full py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold text-sm transition duration-300 transform hover:scale-[1.02] active:scale-[0.98]"
+              disabled={loading}
+              className="w-full py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold text-sm transition duration-300 transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Sign In
+              {loading ? 'Please wait...' : isSignUp ? 'Create Account' : 'Sign In'}
             </button>
+
+            {/* TOGGLE SIGN IN / SIGN UP */}
+            <p className="text-center text-xs text-gray-400 mt-2">
+              {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
+              <button
+                type="button"
+                onClick={() => { setIsSignUp(!isSignUp); setError(null); }}
+                className="text-cyan-400 hover:underline font-semibold"
+              >
+                {isSignUp ? 'Sign In' : 'Sign Up'}
+              </button>
+            </p>
           </form>
 
           {/* DIVIDER */}
